@@ -78,7 +78,7 @@ export function HeroSection() {
                 className="w-full rounded-2xl object-cover"
               />
             </div>
-            <div className="absolute -bottom-4 -left-6 rounded-2xl glass px-4 py-3 shadow-glass animate-in fade-in slide-in-from-bottom-3 duration-700 delay-700 fill-mode-both">
+            <div className="absolute -bottom-12 -left-6 rounded-2xl glass px-4 py-3 shadow-glass animate-in fade-in slide-in-from-bottom-3 duration-700 delay-700 fill-mode-both">
               <div className="flex items-center gap-2">
                 <CheckCircle className="h-4 w-4 text-[#0099D9]" />
                 <span className="text-xs font-semibold text-white">Calidad garantizada</span>
