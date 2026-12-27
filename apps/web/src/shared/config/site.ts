@@ -2,7 +2,7 @@
 // Si cambia el dominio, actualizarlo también en: index.html (og:image y JSON-LD),
 // public/robots.txt y public/sitemap.xml (son archivos estáticos y no leen esta variable).
 const rawUrl =
-  (import.meta.env.VITE_SITE_URL as string | undefined) || "https://jtvmultiservice.com";
+  (import.meta.env.VITE_SITE_URL as string | undefined) || "https://www.jtvmultiservice.com";
 
 export const siteConfig = {
   name: "JTV Multiservice",

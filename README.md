@@ -121,7 +121,7 @@ VITE_API_URL=
 VITE_WHATSAPP_NUMBER=
 
 # Opcional: URL pública del sitio, sin barra final (canonical y og:url).
-# Por defecto: https://jtvmultiservice.com
+# Por defecto: https://www.jtvmultiservice.com
 VITE_SITE_URL=
 ```
 
