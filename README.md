@@ -80,68 +80,6 @@ Cada módulo del backend sigue la misma estructura autocontenida: `*.routes.ts` 
 
 El frontend admin usa autenticación protegida vía `<ProtectedRoute>` y un `AuthProvider` que mantiene el access token en memoria (nunca en `localStorage`) para reducir la exposición a XSS.
 
-## Variables de entorno
-
-### Backend — `apps/api/.env`
-
-```env
-PORT=
-NODE_ENV=development
-
-# JWT — clave segura de mínimo 32 caracteres
-JWT_SECRET=
-JWT_EXPIRES_IN=
-
-CORS_ORIGINS=
-
-# URL pública del frontend (usada en enlaces de correos: OTP, reset de contraseña)
-APP_URL=
-
-# MongoDB
-MONGODB_URI=
-
-# Cloudinary
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-
-# Resend (envío de correos transaccionales)
-RESEND_API_KEY=
-RESEND_FROM=
-
-# Administrador raíz (se crea automáticamente en el primer arranque)
-ADMIN_EMAIL=
-ADMIN_PASSWORD=
-```
-
-### Frontend — `apps/web/.env`
-
-```env
-VITE_API_URL=
-VITE_WHATSAPP_NUMBER=
-
-# Opcional: URL pública del sitio, sin barra final (canonical y og:url).
-# Por defecto: https://www.jtvmultiservice.com
-VITE_SITE_URL=
-```
-
-> Si `VITE_API_URL` está vacío (desarrollo), el frontend llama a `/api/...` y el servidor de Vite lo proxea a `http://localhost:3000`. Si está definido (producción), se antepone a `/api`.
->
-> `index.html`, `public/robots.txt` y `public/sitemap.xml` son estáticos y no leen `VITE_SITE_URL`: si cambia el dominio, actualizarlo también ahí.
-
-## Scripts
-
-Ejecutar desde la raíz del repositorio:
-
-| Script              | Descripción                                                     |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run dev`       | Inicia frontend (Vite, puerto 5173)                             |
-| `npm run dev:api`   | Inicia backend en modo watch (tsx, puerto 3000)                 |
-| `npm run build`     | Compila el frontend (Vite → `dist/`)                            |
-| `npm run build:api` | Verifica tipos (tsc) y empaqueta el backend (esbuild → `dist/`) |
-| `npm run preview`   | Previsualiza el build de producción del frontend                |
-| `npm run lint`      | Ejecuta el linter sobre el frontend                             |
-
 ## Estado
 
 En desarrollo activo. Backend desplegado en **Railway** y frontend en **Vercel**.
