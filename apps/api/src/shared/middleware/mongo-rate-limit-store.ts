@@ -26,15 +26,17 @@ const RateLimitModel: mongoose.Model<RateLimitDoc> =
  */
 export class MongoRateLimitStore implements Store {
   private windowMs = 60_000;
-  private readonly _prefix: string;
+  // Público y con este nombre: express-rate-limit lo lee para distinguir limitadores
+  // (sin él, lanza ERR_ERL_DOUBLE_COUNT al encadenar dos en la misma ruta).
+  readonly prefix: string;
 
   constructor(prefix: string) {
-    this._prefix = prefix;
+    this.prefix = prefix;
   }
 
   // Clave con prefijo: "login:192.168.1.1", "forgot-pwd:192.168.1.1", "otp:192.168.1.1", etc.
   private pk(key: string): string {
-    return `${this._prefix}:${key}`;
+    return `${this.prefix}:${key}`;
   }
 
   init(options: Options): void {
