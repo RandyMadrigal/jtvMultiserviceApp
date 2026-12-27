@@ -7,6 +7,7 @@ import { ErrorBoundary } from "./shared/components/ErrorBoundary";
 import { ScrollToTop } from "./shared/components/ScrollToTop";
 import { Toaster } from "./shared/components/ui/sonner";
 import { Seo } from "@/shared/components/Seo";
+import { SiteAnalytics } from "@/shared/components/SiteAnalytics";
 
 // Lazy loading — cada ruta se carga solo cuando se navega a ella
 const HomePage = lazy(() =>
@@ -106,6 +107,7 @@ export default function App() {
     <ThemeProvider>
       <AuthProvider>
         <Toaster richColors position="top-right" />
+        <SiteAnalytics />
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
             <ScrollToTop />
